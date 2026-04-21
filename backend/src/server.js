@@ -47,14 +47,18 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📡 API endpoints:`);
-  console.log(`   POST /api/auth/register`);
-  console.log(`   POST /api/auth/login`);
-  console.log(`   GET  /api/posts`);
-  console.log(`   POST /api/posts`);
-  console.log(`   PUT  /api/posts/:id`);
-  console.log(`   DELETE /api/posts/:id`);
-  console.log(`   GET  /api/users (protected)\n`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 Server running on http://localhost:${PORT}`);
+    console.log(`📡 API endpoints:`);
+    console.log(`   POST /api/auth/register`);
+    console.log(`   POST /api/auth/login`);
+    console.log(`   GET  /api/posts`);
+    console.log(`   POST /api/posts`);
+    console.log(`   PUT  /api/posts/:id`);
+    console.log(`   DELETE /api/posts/:id`);
+    console.log(`   GET  /api/users (protected)\n`);
+  });
+}
+
+export default app;

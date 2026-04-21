@@ -18,4 +18,19 @@ router.get('/:id', authenticate, (req, res) => {
   res.json(safeUser);
 });
 
+// DELETE /api/users/:id - Delete a user (protected, admin only)
+router.delete('/:id', authenticate, (req, res) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Only admins can delete users.' });
+  }
+
+  const userIndex = db.users.findIndex(u => u.id === req.params.id);
+  if (userIndex === -1) {
+    return res.status(404).json({ error: 'User not found.' });
+  }
+
+  db.users.splice(userIndex, 1);
+  res.status(204).send();
+});
+
 export default router;

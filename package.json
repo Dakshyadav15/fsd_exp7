@@ -1,0 +1,16 @@
+{
+  "name": "experiment7",
+  "version": "1.0.0",
+  "description": "Root workspace to manage full stack testing.",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm run dev",
+    "e2e": "cypress open",
+    "e2e:headless": "cypress run"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cypress": "^13.8.1"
+  }
+}

@@ -59,6 +59,10 @@ experiment7/
 | Environment variables | `.env` + `import.meta.env.VITE_*` |
 | Form validation | `react-hook-form` in `AuthForm.jsx`, `PostModal` |
 | Protected routes | `/api/users` requires JWT |
+| Unit/Integration Testing | `backend/src/tests/` (Jest + Supertest) |
+| Component Testing | `frontend/src/tests/` (Vitest + RTL) |
+| E2E Testing | `cypress/e2e/` (Cypress) |
+| CI/CD Pipeline | `.github/workflows/test.yml` (GitHub Actions) |
 
 ## Setup & Run
 
@@ -78,7 +82,28 @@ npm install
 npm run dev        # starts on http://localhost:5173
 ```
 
-### 3. Demo Login Credentials
+### 3. Testing
+
+The application features full-stack testing capabilities:
+
+```bash
+# Backend unit & integration tests
+cd backend
+npm run test
+npm run test:coverage
+
+# Frontend component tests
+cd frontend
+npm run test
+npm run test:coverage
+
+# Run End-to-End browser tests
+npm install # To set up top-level concurrency
+npm start # In terminal 1
+npm run e2e # In terminal 2
+```
+
+### 4. Demo Login Credentials
 
 ```
 Email:    alice@example.com

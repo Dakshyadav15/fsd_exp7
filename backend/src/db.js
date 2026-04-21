@@ -8,8 +8,8 @@ const db = {
 };
 
 // Seed initial data
-async function seedData() {
-  const hashed = await bcrypt.hash('password123', 10);
+function seedData() {
+  const hashed = bcrypt.hashSync('password123', 10);
 
   db.users.push(
     { id: uuidv4(), name: 'Alice Kumar', email: 'alice@example.com', password: hashed, role: 'admin', createdAt: new Date().toISOString() },
@@ -23,7 +23,9 @@ async function seedData() {
     { id: uuidv4(), title: 'Error Handling in React', body: 'Proper error handling involves catching errors at multiple levels: network errors, HTTP status errors, and React rendering errors via Error Boundaries.', userId: db.users[1].id, author: 'Bob Sharma', createdAt: new Date().toISOString() }
   );
 
-  console.log('✅ Database seeded with sample data');
+  if (process.env.NODE_ENV !== 'test') {
+    console.log('✅ Database seeded with sample data');
+  }
 }
 
 seedData();

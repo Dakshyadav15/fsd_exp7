@@ -1,0 +1,45 @@
+name: CI tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        
+    - name: Install Root Dependencies
+      run: npm install
+
+    - name: Install Backend Dependencies
+      run: cd backend && npm install
+      
+    - name: Run Backend Tests
+      run: cd backend && npm run test:coverage
+      
+    - name: Install Frontend Dependencies
+      run: cd frontend && npm install
+
+    - name: Run Frontend Tests
+      run: cd frontend && npm run test:coverage
+
+    - name: Run E2E Cypress Tests
+      uses: cypress-io/github-action@v6
+      with:
+        start: npm start
+        wait-on: 'http://localhost:5173, http://localhost:5000/api/health'
+        wait-on-timeout: 30

@@ -34,3 +34,9 @@ Thumbs.db
 # Vite cache
 .vite/
 **/.vite/
+
+# Testing
+coverage/
+.nyc_output/
+cypress/videos/
+cypress/screenshots/
