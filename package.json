@@ -6,6 +6,10 @@
     "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
     "start:backend": "cd backend && npm run dev",
     "start:frontend": "cd frontend && npm run dev",
+    "install:microservices": "cd microservices/auth-service && npm install && cd ../student-service && npm install",
+    "start:microservices": "concurrently \"npm run start:auth\" \"npm run start:student\"",
+    "start:auth": "cd microservices/auth-service && npm run dev",
+    "start:student": "cd microservices/student-service && npm run dev",
     "e2e": "cypress open",
     "e2e:headless": "cypress run"
   },
